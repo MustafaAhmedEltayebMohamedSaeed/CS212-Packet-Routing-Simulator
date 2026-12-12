@@ -50,10 +50,21 @@ The next router must be a neighbor and UP. Type 0 to drop the packet. A packet i
 - If the stack is full the oldest hop is deleted.
 - You can't delete a packet that is still in the queue, and you can't remove a router if a waiting packet is at it or going to it.
 
+## Big-O
+
+- Stack push / pop: O(1)
+- Queue enqueue / dequeue: O(1)
+- Search, add or delete a router (linked list): O(n)
+- Bubble sort: O(n^2)
+- BST insert / search / delete: O(log n) on average, O(n) in the worst case
+- Printing the BST: O(n)
+
 ## Limitations
 
 - The queue and the stack have a fixed size . Only 10 packets can wait at the same time, and only the last 20 hops can be rolled back.
-
+- The BST is not balanced. If the packet ids are in order (101, 102, 103...)
+  the tree becomes like a linked list and searching becomes O(n).
+  An AVL tree would fix this.
 
 ## Team
 
